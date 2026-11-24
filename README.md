@@ -63,30 +63,30 @@ Useful scripts: `npm run db:migrate -w api`, `npm run db:seed -w api`, `npm run 
 
 Password for everyone: `shopdeck2026`
 
-| Email | Name | Role |
-| --- | --- | --- |
-| admin@ojafresh.ng | Adaeze Obi | Admin |
-| ops@ojafresh.ng | Segun Alabi | Ops lead |
-| picker@ojafresh.ng | Musa Danjuma | Picker |
-| care@ojafresh.ng | Blessing Etim | Customer care |
-| finance@ojafresh.ng | Ifeoma Nwankwo | Finance |
+| Email               | Name           | Role          |
+| ------------------- | -------------- | ------------- |
+| admin@ojafresh.ng   | Adaeze Obi     | Admin         |
+| ops@ojafresh.ng     | Segun Alabi    | Ops lead      |
+| picker@ojafresh.ng  | Musa Danjuma   | Picker        |
+| care@ojafresh.ng    | Blessing Etim  | Customer care |
+| finance@ojafresh.ng | Ifeoma Nwankwo | Finance       |
 
 ## Roles
 
-| | Admin | Ops lead | Picker | Customer care | Finance |
-| --- | --- | --- | --- | --- | --- |
-| Orders: view | yes | yes | yes | yes | yes |
-| Orders: confirm, pick, pack, dispatch | yes | yes | yes | | |
-| Orders: cancel | yes | yes | | yes | |
-| Refunds: issue | yes | | | | yes |
-| Refunds: view | yes | yes | | yes | yes |
-| Products and prices | yes | yes | | | |
-| Stock adjustments | yes | yes | yes | | |
-| Customers: view contact details | yes | yes | | yes | yes |
-| Customers: notes | yes | | | yes | |
-| Discount codes: create and switch off | yes | | | | |
-| Exports | yes | yes | | | yes |
-| Staff and roles | yes | | | | |
+|                                       | Admin | Ops lead | Picker | Customer care | Finance |
+| ------------------------------------- | ----- | -------- | ------ | ------------- | ------- |
+| Orders: view                          | yes   | yes      | yes    | yes           | yes     |
+| Orders: confirm, pick, pack, dispatch | yes   | yes      | yes    |               |         |
+| Orders: cancel                        | yes   | yes      |        | yes           |         |
+| Refunds: issue                        | yes   |          |        |               | yes     |
+| Refunds: view                         | yes   | yes      |        | yes           | yes     |
+| Products and prices                   | yes   | yes      |        |               |         |
+| Stock adjustments                     | yes   | yes      | yes    |               |         |
+| Customers: view contact details       | yes   | yes      |        | yes           | yes     |
+| Customers: notes                      | yes   |          |        | yes           |         |
+| Discount codes: create and switch off | yes   |          |        |               |         |
+| Exports                               | yes   | yes      |        |               | yes     |
+| Staff and roles                       | yes   |          |        |               |         |
 
 The matrix lives in `api/src/auth/permissions.ts`; the web app reads the same list from `/api/auth/me` to hide what you cannot use.
 
@@ -109,11 +109,11 @@ The matrix lives in `api/src/auth/permissions.ts`; the web app reads the same li
 
 Nothing in development talks to the internet. Each provider has a fake mounted inside the API under `/_fake/*` when `ENABLE_FAKES=true`:
 
-| Provider | Real use | Fake | Notes |
-| --- | --- | --- | --- |
+| Provider | Real use                            | Fake                                 | Notes                                                                                                                                                                                                                                                         |
+| -------- | ----------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Payfront | card and transfer payments, refunds | `api/src/integrations/payfront/fake` | Refunds answer after ~400 ms, then signed webhooks arrive: `refund.processing`, `refund.processed`. In the sandbox, refunds on charges paid with the test card ending **6666** are reversed by the "bank" a moment after being processed (`refund.reversed`). |
-| Sendbox | transactional email (v3 API) | `api/src/integrations/mail/fake.ts` | Accepts the message, stores it in the dev outbox. |
-| Textng | SMS | `api/src/integrations/sms/fake.ts` | Same, for SMS. |
+| Sendbox  | transactional email (v3 API)        | `api/src/integrations/mail/fake.ts`  | Accepts the message, stores it in the dev outbox.                                                                                                                                                                                                             |
+| Textng   | SMS                                 | `api/src/integrations/sms/fake.ts`   | Same, for SMS.                                                                                                                                                                                                                                                |
 
 **Dev outbox:** http://localhost:5126/_dev/outbox lists every email and SMS the fakes accepted (JSON at `/_dev/outbox.json`). You can also make the next N sends fail, to see retries:
 
